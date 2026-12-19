@@ -1,0 +1,21 @@
+{
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"pnpm --filter api dev\" \"pnpm --filter web dev\"",
+    "db": "pnpm --filter api db",
+    "build": "pnpm --filter web build",
+    "check": "tsc --noEmit",
+    "test": "node --test tests/*.mjs",
+    "demo": "pnpm --filter api exec wrangler d1 execute DB --local --file=../../packages/database/demo.sql",
+    "stage:api": "pnpm --filter api exec wrangler dev --config wrangler.staging.json --env-file .env.staging --port 8788 --inspector-port 9231",
+    "stage:web": "HAMSTER_STAGING=1 API_URL=http://127.0.0.1:8788 pnpm --filter web exec next dev -H 127.0.0.1 -p 3001",
+    "stage": "concurrently \"pnpm stage:api\" \"pnpm stage:web\""
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "concurrently": "latest",
+    "prettier": "^3.10.3",
+    "turbo": "latest",
+    "typescript": "~5.9.3"
+  }
+}

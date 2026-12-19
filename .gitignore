@@ -1,0 +1,14 @@
+node_modules
+.next
+.open-next
+.wrangler
+.dev.vars*
+.env*
+*.tsbuildinfo
+.next-staging
+
+.DS_Store
+*.log
+*.pem
+*.key
+next-env.d.ts

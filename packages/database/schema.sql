@@ -1,0 +1,14 @@
+CREATE TABLE IF NOT EXISTS user(id TEXT PRIMARY KEY,name TEXT,email TEXT UNIQUE,emailVerified INTEGER,image TEXT,createdAt INTEGER,updatedAt INTEGER);
+CREATE TABLE IF NOT EXISTS session(id TEXT PRIMARY KEY,userId TEXT,token TEXT UNIQUE,expiresAt INTEGER,createdAt INTEGER,updatedAt INTEGER,ipAddress TEXT,userAgent TEXT);
+CREATE TABLE IF NOT EXISTS account(id TEXT PRIMARY KEY,userId TEXT,accountId TEXT,providerId TEXT,accessToken TEXT,refreshToken TEXT,idToken TEXT,accessTokenExpiresAt INTEGER,refreshTokenExpiresAt INTEGER,scope TEXT,password TEXT,createdAt INTEGER,updatedAt INTEGER);
+CREATE TABLE IF NOT EXISTS verification(id TEXT PRIMARY KEY,identifier TEXT,value TEXT,expiresAt INTEGER,createdAt INTEGER,updatedAt INTEGER);
+CREATE TABLE IF NOT EXISTS stores(id TEXT PRIMARY KEY,name TEXT,bio TEXT DEFAULT '',verified INTEGER DEFAULT 0,blocked INTEGER DEFAULT 0,role TEXT DEFAULT 'usuario');
+CREATE TABLE IF NOT EXISTS cities(id TEXT PRIMARY KEY,name TEXT);
+CREATE TABLE IF NOT EXISTS categories(name TEXT PRIMARY KEY);
+INSERT OR IGNORE INTO categories VALUES ('Tecnología'),('Inmuebles'),('Vehículos'),('Hogar'),('Moda'),('Servicios'),('Profesionales'),('Educación'),('Deportes'),('Mascotas'),('Agro'),('Empresas'),('Arte'),('Otros');
+CREATE TABLE IF NOT EXISTS listings(id TEXT PRIMARY KEY,owner TEXT,title TEXT,description TEXT,category TEXT,city TEXT,price INTEGER,kind TEXT,detail TEXT,phone TEXT,images TEXT,status TEXT DEFAULT 'Publicada',featured INTEGER DEFAULT 0,views INTEGER DEFAULT 0,contacts INTEGER DEFAULT 0,created INTEGER DEFAULT (unixepoch()));
+CREATE INDEX IF NOT EXISTS catalog ON listings(status,featured,created);
+CREATE INDEX IF NOT EXISTS seller ON listings(owner);
+CREATE TABLE IF NOT EXISTS favorites(uid TEXT,lid TEXT,PRIMARY KEY(uid,lid));
+CREATE TABLE IF NOT EXISTS reports(id INTEGER PRIMARY KEY,uid TEXT,lid TEXT,reason TEXT,UNIQUE(uid,lid));
+CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY,actor TEXT,action TEXT,created INTEGER DEFAULT (unixepoch()));
